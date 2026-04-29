@@ -1,0 +1,101 @@
+{% extends "base.html" %} {% block title %}穿搭分析 - 智感万象{% endblock %} {% block content %}
+<h1>穿搭分析</h1>
+<p class="subtitle">上传您的服装照片，AI将分析搭配风格并提供优化建议</p>
+
+<div class="card">
+  <form id="outfit-analysis-form" enctype="multipart/form-data">
+    <div class="form-group">
+      <label for="outfit_image">上传服装照片</label>
+      <input
+        type="file"
+        name="image_file"
+        id="outfit_image"
+        accept=".jpg,.jpeg,.png,.gif"
+        required
+      />
+    </div>
+
+    <button type="button" id="analyze-outfit-btn">分析穿搭</button>
+  </form>
+
+  <div id="outfit-result" class="result-box" style="display: none">
+    <div class="result-title">分析结果</div>
+
+    <div class="score-cards">
+      <div class="score-card">
+        <div class="score-label">整体评分</div>
+        <div class="score-value" id="overall-score">0</div>
+      </div>
+
+      <div class="score-card">
+        <div class="score-label">检测风格</div>
+        <div class="score-value" id="detected-style">-</div>
+      </div>
+
+      <div class="score-card">
+        <div class="score-label">颜色和谐度</div>
+        <div class="score-value" id="color-harmony">-</div>
+      </div>
+    </div>
+
+    <div class="analysis-section">
+      <h3>优化建议</h3>
+      <ul id="suggestions-list">
+        <!-- 建议将在这里动态添加 -->
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('analyze-outfit-btn').addEventListener('click', async function() {
+  const form = document.getElementById('outfit-analysis-form');
+  const formData = new FormData(form);
+  
+  if (!formData.get('image_file').name) {
+    alert('请先上传图片');
+    return;
+  }
+  
+  this.textContent = '分析中...';
+  this.disabled = true;
+  
+  try {
+    const response = await fetch('/outfit_analyze', {
+      method: 'POST',
+      body: formData
+    });
+    
+    const result = await response.json();
+    
+    if (response.ok) {
+      displayResults(result);
+    } else {
+      alert('分析失败: ' + result.error);
+    }
+  } catch (error) {
+    alert('网络错误，请重试');
+  } finally {
+    this.textContent = '分析穿搭';
+    this.disabled = false;
+  }
+});
+
+function displayResults(result) {
+  document.getElementById('overall-score').textContent = result.overall_score;
+  document.getElementById('detected-style').textContent = result.detected_style;
+  document.getElementById('color-harmony').textContent = result.color_harmony;
+  
+  const suggestionsList = document.getElementById('suggestions-list');
+  suggestionsList.innerHTML = '';
+  
+  result.suggestions.forEach(suggestion => {
+    const li = document.createElement('li');
+    li.textContent = suggestion;
+    suggestionsList.appendChild(li);
+  });
+  
+  document.getElementById('outfit-result').style.display = 'block';
+}
+</script>
+{% endblock %}

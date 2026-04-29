@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}智感万象——多模态情感分析系统{% endblock %}</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="ai-visual"></div>
+
+    <div class="container">
+      <header>
+        <div class="logo">智感万象——多模态情感分析系统</div>
+        <nav>
+          <ul>
+            <li>
+              <a
+                href="{{ url_for('index') }}"
+                class="{% if request.path == '/' %}active{% endif %}"
+                >首页</a
+              >
+            </li>
+            <li>
+              <a
+                href="{{ url_for('social_media') }}"
+                class="{% if request.path == '/social_media' %}active{% endif %}"
+                >封面优化</a
+              >
+            </li>
+            <li>
+              <a
+                href="{{ url_for('couple_album') }}"
+                class="{% if request.path == '/couple_album' %}active{% endif %}"
+                >情侣纪念</a
+              >
+            </li>
+            <li>
+              <a
+                href="{{ url_for('customer_service') }}"
+                class="{% if request.path == '/customer_service' %}active{% endif %}"
+                >客服质检</a
+              >
+            </li>
+            <li>
+              <a
+                href="{{ url_for('ad_testing') }}"
+                class="{% if request.path == '/ad_testing' %}active{% endif %}"
+                >广告前测</a
+              >
+            </li>
+            <li>
+              <a
+                href="{{ url_for('education') }}"
+                class="{% if request.path == '/education' %}active{% endif %}"
+                >教育教学</a
+              >
+            </li>
+            <li>
+              <a
+                href="{{ url_for('outfit_analysis') }}"
+                class="{% if request.path == '/outfit_analysis' %}active{% endif %}"
+                >穿搭分析</a
+              >
+            </li>
+            <li>
+              <a
+                href="{{ url_for('model_settings') }}"
+                class="{% if request.path == '/model_settings' %}active{% endif %}"
+                >模型设置</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <main class="main-content">{% block content %}{% endblock %}</main>
+
+      <aside class="sidebar">
+        <!-- 移除了内容导航部分，只保留最新动态 -->
+        <div class="card">
+          <h3>最新动态</h3>
+          <p>「智感万象」AI引擎升级至2.0版本，情感识别准确率提升15%</p>
+          <p>新增小红书热门话题预测功能</p>
+          <a href="#" class="btn btn-secondary">了解更多</a>
+        </div>
+      </aside>
+
+      <footer>
+        <p>© 2023 智感万象——多模态情感分析系统 · 基于AI的情感分析平台</p>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

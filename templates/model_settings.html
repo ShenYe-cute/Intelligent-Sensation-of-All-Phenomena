@@ -1,0 +1,579 @@
+{% extends "base.html" %} {% block title %}模型设置 - 智感万象{% endblock %} {%
+block content %}
+<h1>模型设置</h1>
+<p class="subtitle">配置您的本地模型目录</p>
+
+<div class="card">
+  <form id="model-settings-form">
+    <div class="form-group">
+      <label>模型类型</label>
+      <div class="radio-group">
+        <input
+          type="radio"
+          id="model_type_fusion"
+          name="model_type"
+          value="fusion"
+          checked
+        />
+        <label for="model_type_fusion">图文融合模型</label>
+
+        <input
+          type="radio"
+          id="model_type_separate"
+          name="model_type"
+          value="separate"
+        />
+        <label for="model_type_separate">独立图文模型</label>
+      </div>
+    </div>
+
+    <div id="fusion-model-settings">
+      <div class="form-group">
+        <label for="fusion_model_path">融合模型目录</label>
+        <input
+          type="text"
+          name="fusion_model_path"
+          id="fusion_model_path"
+          placeholder="例如: D:/models/llava-v1.5"
+        />
+      </div>
+    </div>
+
+    <div id="separate-model-settings" style="display: none">
+      <div class="form-group">
+        <label for="image_model_path">图像模型目录</label>
+        <input
+          type="text"
+          name="image_model_path"
+          id="image_model_path"
+          placeholder="例如: D:/models/clip-vit-large"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="text_model_path">文本模型目录</label>
+        <input
+          type="text"
+          name="text_model_path"
+          id="text_model_path"
+          placeholder="例如: D:/models/vicuna-7b"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="weights_path">权重文件路径</label>
+        <input
+          type="text"
+          name="weights_path"
+          id="weights_path"
+          placeholder="例如: D:/models/weights.pth"
+        />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <button type="button" id="save-settings-btn">保存设置</button>
+      <button type="button" id="test-connection-btn" class="btn-secondary">
+        测试连接
+      </button>
+    </div>
+  </form>
+
+  <div id="settings-result" class="result-box" style="display: none">
+    <div class="result-title" id="result-title">结果</div>
+    <p id="result-message">等待操作结果...</p>
+  </div>
+</div>
+
+<div class="card">
+  <h2>模型说明</h2>
+
+  <div class="model-info-grid">
+    <div class="model-info-card">
+      <div class="model-icon">🦙</div>
+      <h3>LLaVA 7B</h3>
+      <p>默认视觉语言模型，适合大多数图像文本分析任务，平衡性能和速度。</p>
+      <div class="model-specs">
+        <span>7B参数</span>
+        <span>多模态</span>
+        <span>推荐</span>
+      </div>
+    </div>
+
+    <div class="model-info-card">
+      <div class="model-icon">🦙</div>
+      <h3>LLaVA 13B</h3>
+      <p>更大规模的视觉语言模型，提供更准确的分析结果，但需要更多计算资源。</p>
+      <div class="model-specs">
+        <span>13B参数</span>
+        <span>多模态</span>
+        <span>高精度</span>
+      </div>
+    </div>
+
+    <div class="model-info-card">
+      <div class="model-icon">🔤</div>
+      <h3>文本模型</h3>
+      <p>纯文本模型，如Llama 2、Mistral等，适合纯文本分析任务。</p>
+      <div class="model-specs">
+        <span>文本专用</span>
+        <span>多种尺寸</span>
+        <span>高效</span>
+      </div>
+    </div>
+
+    <div class="model-info-card">
+      <div class="model-icon">🌐</div>
+      <h3>自定义API</h3>
+      <p>连接外部API服务，如OpenAI、Anthropic或其他兼容API的模型服务。</p>
+      <div class="model-specs">
+        <span>灵活</span>
+        <span>云端</span>
+        <span>需配置</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>使用指南</h2>
+
+  <div class="guide-section">
+    <h3>本地模型设置</h3>
+    <p>使用本地运行的Ollama模型：</p>
+    <ol>
+      <li>
+        确保已安装并运行 <a href="https://ollama.ai" target="_blank">Ollama</a>
+      </li>
+      <li>下载所需模型，例如: <code>ollama pull llava:7b</code></li>
+      <li>选择模型名称并保存设置</li>
+    </ol>
+  </div>
+
+  <div class="guide-section">
+    <h3>自定义API设置</h3>
+    <p>使用外部API服务：</p>
+    <ol>
+      <li>获取API端点和密钥（如果需要）</li>
+      <li>确保API兼容OpenAI格式或其他支持的格式</li>
+      <li>输入API端点和密钥</li>
+      <li>测试连接以确保配置正确</li>
+    </ol>
+  </div>
+
+  <div class="guide-section">
+    <h3>故障排除</h3>
+    <p>常见问题及解决方法：</p>
+    <ul>
+      <li><strong>连接失败</strong>: 检查Ollama是否运行或API端点是否正确</li>
+      <li><strong>模型不存在</strong>: 确保已下载所需模型或API模型名称正确</li>
+      <li><strong>权限错误</strong>: 检查API密钥是否正确</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // 加载当前设置
+    loadCurrentSettings();
+
+    // 模型类型切换
+    const modelTypeFusion = document.getElementById("model_type_fusion");
+    const modelTypeSeparate = document.getElementById("model_type_separate");
+    const fusionModelSettings = document.getElementById(
+      "fusion-model-settings"
+    );
+    const separateModelSettings = document.getElementById(
+      "separate-model-settings"
+    );
+
+    function toggleModelSettings() {
+      if (modelTypeFusion.checked) {
+        fusionModelSettings.style.display = "block";
+        separateModelSettings.style.display = "none";
+      } else {
+        fusionModelSettings.style.display = "none";
+        separateModelSettings.style.display = "block";
+      }
+    }
+
+    modelTypeFusion.addEventListener("change", toggleModelSettings);
+    modelTypeSeparate.addEventListener("change", toggleModelSettings);
+
+    // 自定义模型名称切换
+    const modelNameSelect = document.getElementById("model_name");
+    const customModelNameGroup = document.getElementById(
+      "custom-model-name-group"
+    );
+
+    modelNameSelect.addEventListener("change", function () {
+      if (this.value === "custom") {
+        customModelNameGroup.style.display = "block";
+      } else {
+        customModelNameGroup.style.display = "none";
+      }
+    });
+
+    // 保存设置按钮
+    const saveSettingsBtn = document.getElementById("save-settings-btn");
+    saveSettingsBtn.addEventListener("click", saveModelSettings);
+
+    // 测试连接按钮
+    const testConnectionBtn = document.getElementById("test-connection-btn");
+    testConnectionBtn.addEventListener("click", testConnection);
+  });
+
+  // 加载当前设置
+  function loadCurrentSettings() {
+    fetch("/get_model_settings")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("网络响应不正常");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        // 设置模型类型
+        if (data.model_type === "local") {
+          document.getElementById("model_type_local").checked = true;
+        } else {
+          document.getElementById("model_type_custom").checked = true;
+        }
+
+        // 设置模型名称
+        if (
+          data.model_name &&
+          document
+            .getElementById("model_name")
+            .querySelector(`option[value="${data.model_name}"]`)
+        ) {
+          document.getElementById("model_name").value = data.model_name;
+        } else if (data.model_name) {
+          document.getElementById("model_name").value = "custom";
+          document.getElementById("custom_model_name").value = data.model_name;
+          document.getElementById("custom-model-name-group").style.display =
+            "block";
+        }
+
+        // 设置API端点和密钥
+        document.getElementById("api_endpoint").value = data.api_endpoint || "";
+        document.getElementById("api_key").value = data.api_key || "";
+
+        // 更新UI显示
+        toggleModelSettings();
+      })
+      .catch((error) => {
+        console.error("Error loading model settings:", error);
+      });
+  }
+
+  // 保存模型设置
+  function saveModelSettings() {
+    const form = document.getElementById("model-settings-form");
+    const formData = new FormData(form);
+
+    // 获取模型名称
+    let modelName = formData.get("model_name");
+    if (modelName === "custom") {
+      modelName = document.getElementById("custom_model_name").value;
+      if (!modelName.trim()) {
+        alert("请输入自定义模型名称");
+        return;
+      }
+    }
+
+    // 验证自定义API设置
+    if (formData.get("model_type") === "custom") {
+      const apiEndpoint = formData.get("api_endpoint");
+      if (!apiEndpoint.trim()) {
+        alert("请输入API端点");
+        return;
+      }
+    }
+
+    // 准备提交数据
+    const submitData = {
+      model_type: formData.get("model_type"),
+      model_name: modelName,
+      api_endpoint: formData.get("api_endpoint"),
+      api_key: formData.get("api_key"),
+    };
+
+    // 显示加载状态
+    const saveBtn = document.getElementById("save-settings-btn");
+    const originalText = saveBtn.textContent;
+    saveBtn.innerHTML = '<span class="loading"></span> 保存中...';
+    saveBtn.disabled = true;
+
+    // 发送请求
+    fetch("/save_model_settings", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(submitData),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("网络响应不正常");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        if (data.error) {
+          throw new Error(data.error);
+        }
+
+        // 显示成功结果
+        showResult("success", data.message || "设置已成功保存");
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+        showResult("error", "保存失败: " + error.message);
+      })
+      .finally(() => {
+        // 恢复按钮状态
+        const saveBtn = document.getElementById("save-settings-btn");
+        saveBtn.textContent = originalText;
+        saveBtn.disabled = false;
+      });
+  }
+
+  // 测试连接
+  function testConnection() {
+    const form = document.getElementById("model-settings-form");
+    const formData = new FormData(form);
+
+    // 获取模型名称
+    let modelName = formData.get("model_name");
+    if (modelName === "custom") {
+      modelName = document.getElementById("custom_model_name").value;
+      if (!modelName.trim()) {
+        alert("请输入自定义模型名称");
+        return;
+      }
+    }
+
+    // 验证自定义API设置
+    if (formData.get("model_type") === "custom") {
+      const apiEndpoint = formData.get("api_endpoint");
+      if (!apiEndpoint.trim()) {
+        alert("请输入API端点");
+        return;
+      }
+    }
+
+    // 准备测试数据
+    const testData = {
+      model_type: formData.get("model_type"),
+      model_name: modelName,
+      api_endpoint: formData.get("api_endpoint"),
+      api_key: formData.get("api_key"),
+    };
+
+    // 显示加载状态
+    const testBtn = document.getElementById("test-connection-btn");
+    const originalText = testBtn.textContent;
+    testBtn.innerHTML = '<span class="loading"></span> 测试中...';
+    testBtn.disabled = true;
+
+    // 发送测试请求
+    fetch("/test_model_connection", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(testData),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("网络响应不正常");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        if (data.error) {
+          throw new Error(data.error);
+        }
+
+        // 显示测试结果
+        showResult("success", data.message || "连接测试成功");
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+        showResult("error", "连接测试失败: " + error.message);
+      })
+      .finally(() => {
+        // 恢复按钮状态
+        const testBtn = document.getElementById("test-connection-btn");
+        testBtn.textContent = originalText;
+        testBtn.disabled = false;
+      });
+  }
+
+  // 显示结果
+  function showResult(type, message) {
+    const resultContainer = document.getElementById("settings-result");
+    const resultTitle = document.getElementById("result-title");
+    const resultMessage = document.getElementById("result-message");
+
+    resultTitle.textContent = type === "success" ? "成功" : "错误";
+    resultMessage.textContent = message;
+
+    if (type === "success") {
+      resultContainer.style.backgroundColor = "rgba(16, 185, 129, 0.1)";
+      resultTitle.style.color = "#10B981";
+    } else {
+      resultContainer.style.backgroundColor = "rgba(239, 68, 68, 0.1)";
+      resultTitle.style.color = "#EF4444";
+    }
+
+    resultContainer.style.display = "block";
+
+    // 5秒后自动隐藏
+    setTimeout(() => {
+      resultContainer.style.display = "none";
+    }, 5000);
+  }
+</script>
+
+<style>
+  .radio-group {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .radio-group input[type="radio"] {
+    display: none;
+  }
+
+  .radio-group label {
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    flex: 1;
+    text-align: center;
+  }
+
+  .radio-group input[type="radio"]:checked + label {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  .radio-group label:hover {
+    border-color: var(--accent);
+  }
+
+  .model-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .model-info-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+  }
+
+  .model-info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .model-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+
+  .model-info-card h3 {
+    margin: 0 0 12px 0;
+    font-size: 18px;
+    color: var(--text-primary);
+  }
+
+  .model-info-card p {
+    margin: 0 0 16px 0;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .model-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .model-specs span {
+    background: rgba(90, 63, 255, 0.1);
+    color: var(--accent);
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+  }
+
+  .guide-section {
+    margin-bottom: 24px;
+  }
+
+  .guide-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .guide-section h3 {
+    margin: 0 0 12px 0;
+    font-size: 18px;
+    color: var(--text-primary);
+  }
+
+  .guide-section p {
+    margin: 0 0 12px 0;
+    color: var(--text-secondary);
+  }
+
+  .guide-section ol,
+  .guide-section ul {
+    padding-left: 20px;
+    color: var(--text-secondary);
+  }
+
+  .guide-section li {
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .guide-section code {
+    background: var(--bg-secondary);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 14px;
+  }
+
+  .guide-section a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .guide-section a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .radio-group {
+      flex-direction: column;
+    }
+
+    .model-info-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智感万象——多模态情感分析系统</title>
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,"Noto Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;color:#1f2937;background:#fff;margin:0;padding:0}
+    main{max-width:980px;margin:0 auto;padding:32px 20px}
+    h1,h2,h3{color:#111827}
+    h1{font-size:32px;margin:8px 0 16px}
+    h2{font-size:24px;margin:28px 0 12px;border-bottom:1px solid #e5e7eb;padding-bottom:6px}
+    h3{font-size:18px;margin:18px 0 8px}
+    p{margin:10px 0}
+    ul{margin:8px 0 8px 22px}
+    code,kbd{background:#f3f4f6;border:1px solid #e5e7eb;border-radius:4px;padding:1px 6px}
+    pre{background:#0b1021;color:#e5e7eb;padding:14px;border-radius:8px;overflow:auto}
+    .muted{color:#6b7280}
+    .note{background:#fef3c7;border:1px solid #fde68a;border-radius:8px;padding:10px 12px}
+    .kbd{border:1px solid #cbd5e1;padding:2px 8px;border-radius:6px;background:#f8fafc}
+    .toc{background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;padding:14px}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>情感分析与多模态交互平台 — 项目说明文档</h1>
+    <p class="muted">版本：1.0｜技术栈：Flask、Waitress、Requests、Pydantic、Jinja2、CLIP、BERT、LLaVA｜作者：项目维护者</p>
+
+    <div class="toc">
+      <h2>目录</h2>
+      <ol>
+        <li><a href="#intro">简介</a></li>
+        <li><a href="#overview">产品概述</a></li>
+        <li><a href="#arch">系统架构</a></li>
+        <li><a href="#modules">功能模块划分</a></li>
+        <li><a href="#usage">使用方法与操作步骤</a></li>
+        <li><a href="#data">数据处理与存储</a></li>
+        <li><a href="#algorithms">算法模型详解</a></li>
+        <li><a href="#deploy">部署与运维</a></li>
+        <li><a href="#performance">性能优化</a></li>
+        <li><a href="#security">安全与合规</a></li>
+        <li><a href="#extension">扩展开发指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#roadmap">路线图</a></li>
+      </ol>
+    </div>
+
+    <section id="intro">
+      <h2>一、简介</h2>
+      <p>本项目是基于 <strong>Flask</strong> 的轻量级 Web 应用，聚焦于<strong>智感万象——多模态情感分析系统</strong>、<strong>社交媒体封面优化</strong>、<strong>教育</strong>与<strong>客服场景</strong>下的文本/图像理解与建议生成。项目提供了清晰的页面入口与可复用的工具函数库（位于 <code>tool.py</code>），并通过 <code>main.py</code> 将前后端路由、模板渲染、数据收发、模型调用串联起来，形成一个可扩展、可二次开发的工程骨架。</p>
+      <p>核心能力包括：</p>
+      <ul>
+        <li>三维情感空间（VAD）估计</li>
+        <li>强度-置信度评估</li>
+        <li>会话级多轮上下文管理</li>
+        <li>社交媒体封面分析与标题建议</li>
+        <li>情侣相册模板与分享文案生成</li>
+      </ul>
+      <p>项目兼顾演示性与实用性，既可作为课程演示/产品原型，也可扩展为特定行业的最小可行产品（MVP）。</p>
+    </section>
+
+    <section id="overview">
+      <h2>二、产品概述</h2>
+      <h3>2.1 使用人群</h3>
+      <ul>
+        <li><strong>内容创作者</strong>：需要快速生成有吸引力的封面、标题与描述。</li>
+        <li><strong>教育工作者</strong>：在课堂或在线教学中演示情感计算与多模态理解。</li>
+        <li><strong>企业客服与运营</strong>：通过对话理解与情感识别提升服务质量。</li>
+        <li><strong>个人用户</strong>：制作情侣相册、生成分享文案与社交媒体图文。</li>
+      </ul>
+      <h3>2.2 价值主张</h3>
+      <ul>
+        <li><strong>快速上手</strong>：零复杂配置，启动即用。</li>
+        <li><strong>模块化</strong>：功能在 <code>tool.py</code> 中解耦封装，易于替换与扩展。</li>
+        <li><strong>可视化</strong>：配套 <code>templates/</code> 页面，交互清晰，体验流畅。</li>
+        <li><strong>可部署</strong>：支持使用 Waitress 等 WSGI 服务器进行生产级运行。</li>
+      </ul>
+      <h3>2.3 目录结构</h3>
+      <pre><code>project/
+├── main.py                 # Flask 主应用
+├── tool.py                 # 情感/分析工具函数与数据模型
+├── templates/              # 前端模板（Jinja2）
+│   ├── base.html
+│   ├── index.html
+│   ├── social_media.html
+│   ├── couple_album.html
+│   ├── customer_service.html
+│   ├── ad_testing.html
+│   └── education.html
+├── static/                 # 静态资源
+│   ├── css/style.css
+│   └── js/main.js
+├── uploads/                # 上传文件目录
+├── requirements.txt        # Python 依赖
+└── Readme.txt              # 简要说明
+</code></pre>
+    </section>
+
+    <section id="arch">
+      <h2>三、系统架构</h2>
+      <h3>3.1 技术选型</h3>
+      <ul>
+        <li><strong>后端框架</strong>：Flask（开发） + Waitress（生产 WSGI）</li>
+        <li><strong>数据模型</strong>：Pydantic（输入输出校验与约束）</li>
+        <li><strong>网络访问</strong>：Requests（上游服务/模型的 HTTP 调用）</li>
+        <li><strong>模板引擎</strong>：Jinja2（Flask 内置）</li>
+        <li><strong>前端基础</strong>：HTML/CSS/JS（见 <code>static/</code>）</li>
+        <li><strong>模型支持</strong>：LLaVA、CLIP、BERT（通过本地或远程 API 调用）</li>
+      </ul>
+      <h3>3.2 运行时组件</h3>
+      <ul>
+        <li><strong>应用入口</strong>：<code>main.py</code> 定义 <code>app = Flask(__name__)</code> 与各路由。</li>
+        <li><strong>工具层</strong>：<code>tool.py</code> 定义情感模型 <code>VADModel</code>、<code>IntensityConfidenceResult</code>，以及图文分析函数。</li>
+        <li><strong>渲染层</strong>：<code>templates/</code> 中的 <code>index.html</code>、<code>social_media.html</code> 等页面。</li>
+        <li><strong>静态资源</strong>：<code>static/css/style.css</code>、<code>static/js/main.js</code>。</li>
+      </ul>
+      <h3>3.3 交互流程</h3>
+      <ol>
+        <li>用户在前端页面选择模块或上传图片/输入文本。</li>
+        <li>Flask 接收请求，必要时读写 <code>uploads/</code> 目录。</li>
+        <li>调用 <code>tool.py</code> 中相应函数进行情感/封面/标题/模板分析。</li>
+        <li>将结构化结果通过 JSON 或 Jinja2 模板返回给前端。</li>
+      </ol>
+    </section>
+
+    <section id="modules">
+      <h2>四、功能模块划分</h2>
+      <h3>4.1 情感分析（VAD 空间）</h3>
+      <p>函数 <code>analyze_vad_emotion(image_path, text_content) -&gt; VADModel</code> 返回愉悦度（Valence）、唤醒度（Arousal）、主导度（Dominance）的估计值。其结果用于评估图片与文本的情绪一致性与表达强度。</p>
+      <h3>4.2 强度-置信度评估</h3>
+      <p>函数 <code>analyze_intensity_confidence(text_or_image) -&gt; IntensityConfidenceResult</code> 对输入的情绪标签进行强度（0-1）与置信度（0-1）估测，辅助排序与筛选。</p>
+      <h3>4.3 多轮对话分析</h3>
+      <p><code>MultiturnAnalyzer</code> 维护 <code>session_id</code>、<code>messages</code> 与 <code>images</code>，实现会话历史累积、话轮切分与上下文理解，用于客服与教育问答。</p>
+      <h3>4.4 社交媒体封面与标题建议</h3>
+      <p>提供 <code>analyze_social_media_cover</code>、<code>get_trending_topics</code>、<code>generate_title_suggestions</code> 等函数，用于从图文素材中提取主题、色彩与构图要素，并生成吸引力更强的标题与封面建议。</p>
+      <h3>4.5 情侣相册与分享文案</h3>
+      <p>支持 <code>analyze_couple_photo</code>、<code>get_couple_templates</code>、<code>generate_share_text</code>，用于情侣相册模板选择、氛围识别与文案自动生成。</p>
+      <h3>4.6 教育与客服页面</h3>
+      <p>在 <code>templates/education.html</code>、<code>templates/customer_service.html</code> 等页面中，演示教学流程、客服场景话术与情感反馈。</p>
+    </section>
+
+    <section id="usage">
+      <h2>五、使用方法与操作步骤</h2>
+      <h3>5.1 环境准备</h3>
+      <ol>
+        <li>安装 Python 3.10+（建议 3.11/3.12/3.13）。</li>
+        <li>进入项目根目录，安装依赖：<code>pip install -r requirements.txt</code>。</li>
+        <li>开发模式运行：<code>python main.py</code>（显示调试与开发服务器提示）。</li>
+        <li>生产模式运行（Windows 推荐）：
+          <pre><code>pip install waitress
+python -c "import main; from waitress import serve; serve(main.app, host='0.0.0.0', port=5000)"
+</code></pre>
+        </li>
+      </ol>
+      <h3>5.2 页面入口</h3>
+      <ul>
+        <li>首页：<code>/</code> 或 <code>/index</code>。</li>
+        <li>社交媒体优化：<code>/social_media</code>。</li>
+        <li>教育演示：<code>/education</code>。</li>
+        <li>客服对话：<code>/customer_service</code>。</li>
+        <li>情侣相册：<code>/couple_album</code>。</li>
+        <li>参数设置：<code>/model_settings</code>。</li>
+      </ul>
+      <h3>5.3 常见操作</h3>
+      <ul>
+        <li>上传图片：页面选择文件后提交，文件保存在 <code>uploads/</code>。</li>
+        <li>输入文本：在对应输入框输入文字，提交后得到分析结果。</li>
+        <li>下载或复制建议：在结果区域复制建议标题、文案与封面提示。</li>
+      </ul>
+    </section>
+
+    <section id="data">
+      <h2>六、数据处理与存储</h2>
+      <h3>6.1 数据流与格式</h3>
+      <p>后端与前端通过 JSON 与表单多部分（multipart/form-data）交互。图片以文件形式上传并存储；部分页面中，为便捷展示与二次分析，亦支持将图像转为 Base64 字符串传递。</p>
+      <h3>6.2 校验与约束</h3>
+      <p>Pydantic 模型如 <code>VADModel</code> 与 <code>IntensityConfidenceResult</code> 对字段取值范围进行断言与约束，避免非法输入造成错误传播。</p>
+      <h3>6.3 存储策略</h3>
+      <ul>
+        <li>短期会话：通过 Flask session 或内存对象维持。</li>
+        <li>文件素材：统一保存在 <code>uploads/</code> 目录，按需清理。</li>
+        <li>长期数据：可接入 SQLite/MySQL/PostgreSQL（本项目默认不启用）。</li>
+      </ul>
+      <h3>6.4 可视化与指标</h3>
+      <p>前端通过图表或数值展示情绪维度、强度与置信区间，可扩展为 ECharts/Chart.js。评估指标可包括情绪一致性、点击率提升预估、标题生成多样性等。</p>
+    </section>
+
+    <section id="algorithms">
+      <h2>七、算法模型详解</h2>
+      <h3>7.1 三维情感空间（VAD）估计</h3>
+      <p>VAD 模型对情感进行连续空间建模：<em>Valence</em> 表示情绪正负向，<em>Arousal</em> 表示唤醒强度，<em>Dominance</em> 表示主导感。实现上可结合：</p>
+      <ul>
+        <li>图像侧：颜色分布、对比度、构图与表情识别的特征映射。</li>
+        <li>文本侧：情感词典匹配、依存句法、Transformer 语义嵌入。</li>
+        <li>多模态融合：加权平均或注意力融合，对齐图文情绪表征。</li>
+      </ul>
+      <h3>7.2 强度-置信度评估</h3>
+      <p>通过归一化得分或启发式规则得到强度（0-1）与置信度（0-1）。可引入温度参数平滑、分布校准（如 Platt scaling），并结合多模型投票提升稳定性。</p>
+      <h3>7.3 多轮对话管理</h3>
+      <p><code>MultiturnAnalyzer</code> 通过维护消息列表与图像引用，将每一次用户输入与系统回复纳入上下文，支持轮次截断、意图跟踪与情绪趋势分析。</p>
+      <h3>7.4 封面与标题建议</h3>
+      <p>基于图文特征，生成符合平台风格的封面建议（色调、留白、主图位置、字体对比）与标题建议（关键词、情绪曲线、行动号召）。</p>
+    </section>
+
+    <section id="deploy">
+      <h2>八、部署与运维</h2>
+      <h3>8.1 开发模式</h3>
+      <pre><code>python main.py
+</code></pre>
+      <h3>8.2 生产模式（Windows / Waitress）</h3>
+      <pre><code>pip install waitress
+python -c "import main; from waitress import serve; serve(main.app, host='0.0.0.0', port=5000)"
+</code></pre>
+      <h3>8.3 Docker 部署（可选）</h3>
+      <pre><code>FROM python:3.11-slim
+WORKDIR /app
+COPY . .
+RUN pip install -r requirements.txt
+CMD ["python", "-c", "import main; from waitress import serve; serve(main.app, host='0.0.0.0', port=5000)"]
+</code></pre>
+      <h3>8.4 静态资源与上传</h3>
+      <ul>
+        <li>静态资源位于 <code>static/</code>，可由 Nginx 反向代理并缓存。</li>
+        <li>上传文件默认存放 <code>uploads/</code>，建议配置清理策略与大小限制。</li>
+      </ul>
+    </section>
+
+    <section id="performance">
+      <h2>九、性能优化</h2>
+      <h3>9.1 模型缓存</h3>
+      <p>对频繁调用的模型结果进行 Redis 缓存，减少重复计算。</p>
+      <h3>9.2 异步处理</h3>
+      <p>对耗时分析任务引入 Celery + Redis，前端轮询或 WebSocket 推送结果。</p>
+      <h3>9.3 图片压缩</h3>
+      <p>上传图片自动压缩至 1080p 以下，减少传输与推理耗时。</p>
+      <h3>9.4 并发优化</h3>
+      <p>Waitress 支持多线程，可配置 threads=8，提升并发能力。</p>
+    </section>
+
+    <section id="security">
+      <h2>十、安全与合规</h2>
+      <h3>10.1 文件上传安全</h3>
+      <ul>
+        <li>限制扩展名：仅允许 jpg/png/gif/txt。</li>
+        <li>检查 MIME 类型与文件头，防止伪装。</li>
+        <li>统一重命名，防止目录穿越。</li>
+      </ul>
+      <h3>10.2 数据隐私</h3>
+      <ul>
+        <li>不上传用户图片至第三方公网 API。</li>
+        <li>会话数据加密存储，支持 GDPR 删除请求。</li>
+      </ul>
+      <h3>10.3 HTTPS 与 headers</h3>
+      <ul>
+        <li>生产环境强制 HTTPS。</li>
+        <li>添加 CSP、X-Frame-Options、X-Content-Type-Options。</li>
+      </ul>
+    </section>
+
+    <section id="extension">
+      <h2>十一、扩展开发指南</h2>
+      <h3>11.1 新增模块</h3>
+      <ol>
+        <li>在 <code>tool.py</code> 中新增分析函数。</li>
+        <li>在 <code>main.py</code> 中注册新路由。</li>
+        <li>在 <code>templates/</code> 中新建对应 HTML。</li>
+        <li>在 <code>static/js/main.js</code> 中补充前端交互。</li>
+      </ol>
+      <h3>11.2 接入新模型</h3>
+      <p>保持函数签名一致，返回统一 JSON 格式，支持本地 ONNX、TensorRT 或远程 REST/gRPC。</p>
+      <h3>11.3 插件机制</h3>
+      <p>可引入 <code>pluggy</code> 实现插件热插拔，动态加载第三方分析模块。</p>
+    </section>
+
+    <section id="faq">
+      <h2>十二、常见问题</h2>
+      <h3>Q1：为什么会看到“开发服务器”警告？</h3>
+      <p>因为使用了 <code>app.run(debug=True)</code>。生产模式请使用 Waitress 启动。</p>
+      <h3>Q2：Pydantic 版本有要求吗？</h3>
+      <p>项目以 v2 运行良好，若引入 v1 风格校验需留意兼容。</p>
+      <h3>Q3：如何更换模型为自己的推理服务？</h3>
+      <p>在 <code>tool.py</code> 中替换对应分析函数的实现，保持函数签名不变。</p>
+      <h3>Q4：如何扩展页面？</h3>
+      <p>按 <code>templates/</code> 中示例创建新模板，添加对应 Flask 路由并在前端导航中挂载入口。</p>
+    </section>
+
+    <section id="roadmap">
+      <h2>十三、路线图</h2>
+      <ul>
+        <li><strong>v1.1</strong>：引入 Redis 缓存与 Celery 异步任务。</li>
+        <li><strong>v1.2</strong>：支持多语言（EN/ES/JP）标题生成。</li>
+        <li><strong>v1.3</strong>：新增 A/B 实验框架与点击率反馈闭环。</li>
+        <li><strong>v2.0</strong>：接入多模态大模型（LLaVA-13B、Qwen-VL），支持插件市场。</li>
+      </ul>
+    </section>
+
+    <footer class="muted" style="margin-top:32px">© 2025 情感分析与多模态交互平台</footer>
+  </main>
+</body>
+</html>

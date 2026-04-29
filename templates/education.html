@@ -1,0 +1,113 @@
+{% extends "base.html" %} {% block title %}教育教学情感分析 - 智感万象{% endblock %}
+{% block content %}
+<h1>教育教学情感分析</h1>
+<p class="subtitle">上传小学生作文和配图，获取情感丰富度评分</p>
+
+<div class="card">
+  <form action="/education_process" method="POST" enctype="multipart/form-data">
+    <div class="form-group">
+      <label for="student_drawing">上传学生绘画/配图</label>
+      <input
+        type="file"
+        name="student_drawing"
+        id="student_drawing"
+        accept=".jpg,.jpeg,.png,.gif"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="student_composition">学生作文内容</label>
+      <textarea
+        name="student_composition"
+        id="student_composition"
+        rows="8"
+        placeholder="输入学生作文内容..."
+        required
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="grade_level">年级</label>
+      <select name="grade_level" id="grade_level">
+        <option value="grade1">一年级</option>
+        <option value="grade2">二年级</option>
+        <option value="grade3">三年级</option>
+        <option value="grade4">四年级</option>
+        <option value="grade5">五年级</option>
+        <option value="grade6">六年级</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="composition_topic">作文主题</label>
+      <input
+        type="text"
+        name="composition_topic"
+        id="composition_topic"
+        placeholder="例如：我的家庭、一次难忘的经历等"
+      />
+    </div>
+
+    <button type="submit">评估情感丰富度</button>
+
+    <div class="result-box" style="display: none">
+      <div class="result-title">评估结果</div>
+      <p>情感丰富度评分: <strong>88/100</strong> (优秀)</p>
+      <p>情感表达特点:</p>
+      <ul>
+        <li>使用了丰富的情感词汇表达内心感受</li>
+        <li>图画与文字情感表达一致且相互补充</li>
+        <li>能够准确描述复杂情感变化</li>
+      </ul>
+      <p>
+        教学建议:
+        鼓励学生继续保持细腻的情感观察和表达，可以尝试引导使用更多比喻和拟人手法增强表达效果。
+      </p>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <h2>情感教育价值</h2>
+  <p>情感表达能力的培养对小学生全面发展具有重要意义:</p>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🧠</div>
+      <div class="feature-title">认知发展</div>
+      <div class="feature-desc">促进情感认知和表达能力的发展，增强自我意识</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">❤️</div>
+      <div class="feature-title">情感健康</div>
+      <div class="feature-desc">帮助孩子识别和表达情感，促进心理健康成长</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📝</div>
+      <div class="feature-title">写作能力</div>
+      <div class="feature-desc">丰富的情感表达能够显著提升作文质量和感染力</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">👥</div>
+      <div class="feature-title">社交技能</div>
+      <div class="feature-desc">更好地理解他人情感，提高人际交往和共情能力</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>教师资源中心</h2>
+  <p>为教师提供的情感教育辅助资源:</p>
+
+  <div class="btn-group">
+    <button type="button" class="btn">下载情感词汇表</button>
+    <button type="button" class="btn">获取教学案例</button>
+    <button type="button" class="btn">查看评估标准</button>
+    <button type="button" class="btn btn-secondary">加入教师社区</button>
+  </div>
+</div>
+{% endblock %}

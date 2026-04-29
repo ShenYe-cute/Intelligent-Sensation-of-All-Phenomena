@@ -1,0 +1,108 @@
+{% extends "base.html" %} {% block title %}广告投放前测 - 智感万象{% endblock %} {%
+block content %}
+<h1>广告投放前测</h1>
+<p class="subtitle">上传广告海报和文案，预测负面舆情概率</p>
+
+<div class="card">
+  <form
+    action="/ad_testing_process"
+    method="POST"
+    enctype="multipart/form-data"
+  >
+    <div class="form-group">
+      <label for="ad_image">上传广告海报</label>
+      <input
+        type="file"
+        name="ad_image"
+        id="ad_image"
+        accept=".jpg,.jpeg,.png,.gif"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="ad_copy">广告文案</label>
+      <textarea
+        name="ad_copy"
+        id="ad_copy"
+        rows="4"
+        placeholder="输入广告文案内容..."
+        required
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="target_audience">目标受众</label>
+      <select name="target_audience" id="target_audience">
+        <option value="young">年轻人(18-25岁)</option>
+        <option value="adult">成年人(26-40岁)</option>
+        <option value="middle">中年人(41-60岁)</option>
+        <option value="senior">老年人(60岁以上)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="platform">投放平台</label>
+      <select name="platform" id="platform">
+        <option value="weibo">微博</option>
+        <option value="wechat">微信</option>
+        <option value="douyin">抖音</option>
+        <option value="xiaohongshu">小红书</option>
+        <option value="bilibili">B站</option>
+      </select>
+    </div>
+
+    <button type="submit">预测舆情风险</button>
+
+    <div class="result-box" style="display: none">
+      <div class="result-title">预测结果</div>
+      <p>
+        负面舆情概率: <strong style="color: #e53e3e">32%</strong> (中等风险)
+      </p>
+      <p>潜在风险点:</p>
+      <ul>
+        <li>文案中使用了可能引起争议的表述</li>
+        <li>图像元素可能被误解为性别刻板印象</li>
+        <li>目标受众与内容调性不完全匹配</li>
+      </ul>
+      <p>
+        优化建议:
+        调整文案表述，避免使用绝对化语言；考虑更换更中性的视觉元素；重新评估目标受众定位。
+      </p>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <h2>舆情监测数据源</h2>
+  <p>我们的预测模型基于以下数据源进行训练和分析:</p>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">📱</div>
+      <div class="feature-title">社交媒体</div>
+      <div class="feature-desc">
+        微博、小红书、抖音等平台的用户评论和互动数据
+      </div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🛒</div>
+      <div class="feature-title">电商平台</div>
+      <div class="feature-desc">淘宝、京东等平台的商品评价和用户反馈</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📰</div>
+      <div class="feature-title">新闻媒体</div>
+      <div class="feature-desc">主流媒体和自媒体报道中的品牌提及和舆情倾向</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">👥</div>
+      <div class="feature-title">消费者投诉</div>
+      <div class="feature-desc">黑猫投诉等平台的消费者投诉内容和处理结果</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
